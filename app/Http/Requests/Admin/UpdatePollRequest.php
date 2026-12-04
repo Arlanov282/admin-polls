@@ -28,7 +28,7 @@ class UpdatePollRequest extends StorePollRequest
         }
 
         $existing = $poll->questions()->with('options')->get()->keyBy('id');
-        $submitted = collect((array) $this->input('questions', []))->filter('is_array')->values();
+        $submitted = collect((array) $this->input('questions', []))->filter(fn ($q) => is_array($q))->values();
 
         $submittedIds = $submitted->map(fn ($q) => (int) ($q['id'] ?? 0))->all();
         $existingIds = $existing->keys()->all();

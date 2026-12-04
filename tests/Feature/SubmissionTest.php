@@ -86,9 +86,9 @@ class SubmissionTest extends TestCase
         $first = $this->submitPoll($link, $this->validAnswers($poll));
         $cookie = $first->getCookie(PollSubmissionService::doneCookie($link), false);
         $this->assertNotNull($cookie);
-
+         $this->flushSession(); // экран «Спасибо» показывается один раз, дальше — новое открытие страницы
         // браузер с этой cookie
-        $this->withCookie(PollSubmissionService::doneCookie($link), '1')
+          $this->withCookie(PollSubmissionService::doneCookie($link), '1')
             ->get('/'.$link->code)->assertOk()->assertSee('Вы уже прошли этот опрос');
         $this->withCookie(PollSubmissionService::doneCookie($link), '1')
             ->post('/'.$link->code, ['_form_token' => str_repeat('a', 64), 'answers' => $this->validAnswers($poll)]);
