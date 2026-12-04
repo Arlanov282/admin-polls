@@ -1,8 +1,7 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
-use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
+// Вариант 7, функция G: ежеминутно закрываем/публикуем опросы по расписанию.
+// Локально планировщик запускается командой: php artisan schedule:work
+Schedule::command('polls:schedule')->everyMinute()->withoutOverlapping();
